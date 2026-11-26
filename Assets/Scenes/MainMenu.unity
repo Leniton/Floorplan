@@ -732,7 +732,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0.000030517578, y: 0}
-  m_SizeDelta: {x: 0, y: 833.59}
+  m_SizeDelta: {x: -495.05, y: 833.59}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &617537617
 MonoBehaviour:
@@ -1777,8 +1777,8 @@ MonoBehaviour:
   colors: {fileID: 11400000, guid: 139d542d9e1404c4dad7eececcad478a, type: 2}
   deckPicker: {fileID: 2021621835}
   possibleDecks:
-  - {fileID: 11400000, guid: 906d4a22759cb244f87d85703abfaa05, type: 2}
   - {fileID: 11400000, guid: ca5b5a2b64fc9334aa0c01147a119a14, type: 2}
+  - {fileID: 11400000, guid: 906d4a22759cb244f87d85703abfaa05, type: 2}
   - {fileID: 11400000, guid: 98b3010f94982a644a9f5c661ddb8d63, type: 2}
   - {fileID: 11400000, guid: 6606e56e8fcd2ee4abb3d884cee461cd, type: 2}
   - {fileID: 11400000, guid: db9488c7da36b07429acd1a2ec786aff, type: 2}
@@ -1821,9 +1821,9 @@ RectTransform:
   m_Father: {fileID: 2021621831}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -17}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1640180108
 MonoBehaviour:
@@ -1909,7 +1909,7 @@ RectTransform:
   m_Father: {fileID: 673587317}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1970,7 +1970,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2021621831
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1987,9 +1987,9 @@ RectTransform:
   - {fileID: 808533307}
   m_Father: {fileID: 1573400112}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 540, y: -910.26404}
   m_SizeDelta: {x: 935.05, y: 833.588}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2021621832

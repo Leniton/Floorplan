@@ -26,7 +26,7 @@ public class MainMenu : MonoBehaviour
         GameSettings.current = new();
         GameSettings.current.roomColors = colors;
         startButton.onClick.AddListener(StartRun);
-        AAComponent<FloorplanUI>.LoadComponent("FloorplanUI", SetupDeckPick);
+        // AAComponent<FloorplanUI>.LoadComponent("FloorplanUI", SetupDeckPick);
     }
 
     private void SetupDeckPick(FloorplanUI prefab)
@@ -48,7 +48,7 @@ public class MainMenu : MonoBehaviour
 
     public void StartRun()
     {
-        PlayerDeck pickedDeck = currentDeck ?? possibleDecks[deckPicker.currentOption];
+        PlayerDeck pickedDeck = currentDeck ?? possibleDecks[0];
         List<Room> draftPool = GameAssets.GetAllRooms();
         List<Room> deckReference = ReferenceEquals(pickedDeck, null) ? draftPool : pickedDeck.deck;
         List<Room> playedDeck = new(deckReference.Count);
