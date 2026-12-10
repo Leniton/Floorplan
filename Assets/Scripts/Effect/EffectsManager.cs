@@ -229,12 +229,13 @@ public static class EffectsManager
                 room.TheFirstTime().RoomIsDrafted().SetupRoomShop(room.name, energyRoomList);
                 break;
             case "Gallery":
-                int visits = 0;
-                room.AddBonus(room.Alias, () => visits);
-                room.EveryTime().PlayerEnterRoom().Where(_ => Player.coins > Player.minCoins).Do(_ =>
+                int cost = 5;
+                room.TheFirstTime().PlayerEnterRoom().Where(_ => Player.coins > Player.minCoins).Do(_ =>
                 {
-                    Player.ChangeCoins(-1);
-                    visits++;
+                    int tax = Math.Min(cost, Player.coins - Player.minCoins);
+                    Player.ChangeCoins(-tax);
+                    room.AddBonus(room.Name, () => tax * 2);
+                    room.AddItem(new Key(tax));
                 });
                 break;
             case "GiftShop":
@@ -548,45 +549,47 @@ public static class EffectsManager
                 new Coin().AddItemToRoom(room);
                 new Food().AddItemToRoom(room);
                 break;
-            case "Pirate Safe":
+            case "PirateSafe":
                 Room treasure = null;
                 string treasureName = "Treasure Room";
                 string treasureAlias = "Treasure";
                 string treasureDescription = "Contains 3 <b>Treasures</b>.";
                 int treasurePoints = 0;
                 
-                room.TheFirstTime().PlayerEnterRoom().Do(evt =>
+                room.TheFirstTime().GameStarted().Do(evt =>
                 {
-                    MessageWindow.ShowMessage("There's a <b>Treasure</b> in the house!!!", () =>
+                    // MessageWindow.ShowMessage("There's a <b>Treasure</b> in the house!!!", () =>
+                    // {
+                    //
+                    // });
+                    Helpers.GetHouseData(out var occupied, out var empty);
+                    Debug.Log($"{occupied.Count} - {empty.Count}");
+                    if (empty is { Count: > 0 })
                     {
-                        Helpers.GetHouseData(out var occupied, out var empty);
-                        if (empty is { Count: > 0 })
-                        {
-                            //Draft on empty space
-                            Vector2Int coordinate = empty[Random.Range(0, empty.Count)];
-                            var types = Helpers.GetPossibleRoomTypes(coordinate, out var slots);
-                            var entrance = slots[Random.Range(0, slots.Count)];
-                            treasure = Helpers.CreateRoom(treasureName, treasureDescription, treasurePoints,
-                                types[Random.Range(0, types.Count)], RoomCategory.StorageRoom, alias: treasureAlias,
-                                entrance: entrance, onDraftEffect: OnDraftTreasure);
-                            treasure.CorrectRotation(slots);
-                            GameManager.PlaceRoom(treasure, coordinate);
-                        }
-                        else if (occupied is { Count: > 0 })
-                        {
-                            //Turn another room into it
-                            Vector2Int coordinate = occupied[Random.Range(0, occupied.Count)];
-                            while (coordinate == room.coordinate)
-                                coordinate = occupied[Random.Range(0, occupied.Count)];
+                        //Draft on empty space
+                        Vector2Int coordinate = empty[Random.Range(0, empty.Count)];
+                        var types = Helpers.GetPossibleRoomTypes(coordinate, out var slots);
+                        var entrance = slots[Random.Range(0, slots.Count)];
+                        treasure = Helpers.CreateRoom(treasureName, treasureDescription, treasurePoints,
+                            types[Random.Range(0, types.Count)], RoomCategory.StorageRoom, alias: treasureAlias,
+                            entrance: entrance, onDraftEffect: OnDraftTreasure);
+                        treasure.CorrectRotation(slots);
+                        GameManager.PlaceRoom(treasure, coordinate);
+                    }
+                    else if (occupied is { Count: > 0 })
+                    {
+                        //Turn another room into it
+                        Vector2Int coordinate = occupied[Random.Range(0, occupied.Count)];
+                        while (coordinate == room.coordinate)
+                            coordinate = occupied[Random.Range(0, occupied.Count)];
 
-                            treasure = GameManager.roomDict[coordinate];
-                            treasure.Name = $"{treasureAlias} {treasure.Alias}";
-                            treasure.Description = $"{treasure.Description}\nI have treasure!!";
-                            treasure.AddCategory(RoomCategory.StorageRoom);
-                            OnDraftTreasure(new(coordinate));
-                            treasure.OnChanged?.Invoke();
-                        }
-                    });
+                        treasure = GameManager.roomDict[coordinate];
+                        treasure.Name = $"{treasureAlias} {treasure.Alias}";
+                        treasure.Description = $"{treasure.Description}\nI have treasure!!";
+                        treasure.AddCategory(RoomCategory.StorageRoom);
+                        OnDraftTreasure(new(coordinate));
+                        treasure.OnChanged?.Invoke();
+                    }
                 });
 
                 void OnDraftTreasure(CoordinateEvent evt)
@@ -823,18 +826,16 @@ public static class EffectsManager
                 });
                 break;
             case "Vault":
-                bool canCollect = false;
+                bool canCollect = true;
                 Coin coins = new(GameManager.roomDict.Count * 2);
+                room.TheFirstTime().RoomIsDrafted().AddItemToRoom(coins);
                 room.EveryTime().AnyRoomIsDrafted().Do(_ =>
                 {
+                    if (!canCollect) return;
                     coins.amount += 2;
-                    if(canCollect) return;
-                    coins.AddItemToRoom(room);
-                    canCollect = true;
                 });
                 room.EveryTime().ItemCollected().Where(evt => evt.item == coins).Do(_ =>
                 {
-                    coins.amount = 0;
                     canCollect = false;
                 });
                 break;

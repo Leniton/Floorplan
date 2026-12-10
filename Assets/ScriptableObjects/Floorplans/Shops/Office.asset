@@ -20,8 +20,8 @@ MonoBehaviour:
   Category: 48
   Type: 1
   Rarity: 1
-  keyCost: 1
-  basePoints: 1
+  keyCost: 0
+  basePoints: 0
   entranceId: 0
   connections: 
-  connectedFloorplans: []
+  connectedRooms: []

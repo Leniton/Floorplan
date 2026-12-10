@@ -41,6 +41,9 @@ public static class EffectHelper
         (a) => effect.room.onExit -= a);
     
     //GameEvent
+    public static EventListener<Action<Event>,Event> GameStarted(this Effect effect)=> new(effect,
+        a=>GameEvent.onGameStart += a,
+        a => GameEvent.onGameStart -= a);
     public static EventListener<Action<RoomEvent>, RoomEvent>
         AnyRoomIsDrafted(this Effect effect) => new(effect,
         (a) => GameEvent.onDraftedRoom += a,

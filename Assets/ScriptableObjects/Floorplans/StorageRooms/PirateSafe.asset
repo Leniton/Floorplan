@@ -13,17 +13,16 @@ MonoBehaviour:
   m_Name: PirateSafe
   m_EditorClassIdentifier: 
   Name: Pirate Safe
-  Description: The first time you enter this room, <b>Draft</b>  a <b>Treasure Room</b>
-    in a random empty space. If there's no empty space, a random Room becomes a <b>Treasure
-    Room</b>.
-  references:
-  - {fileID: 11400000, guid: f6f70527f61ac594b955e6061644d146, type: 2}
+  Description: 'Add  a <b>Treasure Room</b> in a random space in the house.
+
+'
+  references: []
   Alias: Pirate Safe
   Category: 4
   Type: 1
   Rarity: 2
-  keyCost: 1
-  basePoints: 1
+  keyCost: 0
+  basePoints: 0
   entranceId: 0
   connections: 
-  connectedFloorplans: []
+  connectedRooms: []

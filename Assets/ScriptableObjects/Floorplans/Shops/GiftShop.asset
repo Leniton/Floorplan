@@ -19,10 +19,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f12e0e2ca2b77ff47bdd6f9ca8976598, type: 2}
   Alias: Gift Shop
   Category: 16
-  Type: 1
+  Type: 3
   Rarity: 1
-  keyCost: 1
+  keyCost: 0
   basePoints: 1
   entranceId: 0
   connections: 
-  connectedFloorplans: []
+  connectedRooms: []
