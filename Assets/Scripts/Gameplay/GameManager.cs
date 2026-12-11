@@ -96,7 +96,7 @@ public class GameManager : MonoBehaviour
         GridManager.instance = gridManager;
         currentDraftPosition = gridManager.currentPosition;
         EntranceHall = entrance.CreateInstance(Vector2Int.left);
-        OnChooseRoom(EntranceHall);
+        PlaceRoom(EntranceHall, currentDraftPosition);
         minimap.OpenMinimap();
         MessageWindow.ShowMessage($"Current objective:\n\n <b>{PointsManager.currentRequirement} points", 
             () => GameEvent.onGameStart?.Invoke(new()));

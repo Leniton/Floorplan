@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: MailRoom
   m_EditorClassIdentifier: 
   Name: Mail Room
-  Description: After <b>Drafting</b> 3 other rooms, add a common, uncommon and rare
-    <b>Item</b> to this room
+  Description: <b>Tomorrow</b>, add a common, uncommon and rare <b>Item</b> to the
+    <b>Entrance Hall</b>.
   references:
-  - {fileID: 11400000, guid: f6f70527f61ac594b955e6061644d146, type: 2}
   - {fileID: 11400000, guid: 8a4ac44fdfde20c4fbd9bbc54f3094fe, type: 2}
+  - {fileID: 11400000, guid: 0592fd1164e8f894c8ba4760b9093bc0, type: 2}
   Alias: Mail Room
   Category: 36
   Type: 1
@@ -26,4 +26,4 @@ MonoBehaviour:
   basePoints: 1
   entranceId: 0
   connections: 
-  connectedFloorplans: []
+  connectedRooms: []

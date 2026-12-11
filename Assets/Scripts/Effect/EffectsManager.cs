@@ -500,23 +500,19 @@ public static class EffectsManager
                 }
                 break;
             case "MailRoom":
-                const int draftsNeeded = 3;
-                int count = 0;
-                room.TheNext_Times(draftsNeeded).AnyRoomIsDrafted().Where(IsNot(room)).Do(_ =>
+                room.TheFirstTime().GameStarted().Do(_ =>
                 {
-                    count++;
-                    if (count < draftsNeeded) return;
-                    MessageWindow.ShowMessage("Your package has been delivered!!");
+                    MessageWindow.ShowMessage("Your package has arrived!!");
                     var picker = room.ItemPool();
                     //add common item
                     picker.ChangeRarities(1, 0, 0, 0);
-                    picker.PickRandom().Invoke().AddItemToRoom(room);
+                    Helpers.CurrentRoom().AddItem(picker.PickRandom().Invoke());
                     //add uncommon item
                     picker.ChangeRarities(0, 1, 0, 0);
-                    picker.PickRandom().Invoke().AddItemToRoom(room);
+                    Helpers.CurrentRoom().AddItem(picker.PickRandom().Invoke());
                     //add rare item
                     picker.ChangeRarities(0, 0, 1, 0);
-                    picker.PickRandom().Invoke().AddItemToRoom(room);
+                    Helpers.CurrentRoom().AddItem(picker.PickRandom().Invoke());
                 });
                 break;
             case "Office":
