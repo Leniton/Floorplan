@@ -32,14 +32,16 @@ public class ShopItem : MonoBehaviour
 
     private void TryBuyItem()
     {
-        if ((Player.coins - data.cost) < Player.minCoins)
+        BuyEvent buyEvent = new(data);
+        GameEvent.onBuy?.Invoke(buyEvent);
+        if ((Player.coins - buyEvent.cost) < Player.minCoins)
         {
             MessageWindow.ShowMessage($"You don't have enough money to buy this item");
             return;
         }
 
-        Player.ChangeCoins(-data.cost);
-        data.OnBuy?.Invoke();
+        Player.ChangeCoins(-buyEvent.cost);
+        buyEvent.OnBuy?.Invoke();
         data.amount--;
         button.interactable = data.amount > 0;
         soldOutPanel.SetActive(data.amount <= 0);

@@ -23,6 +23,8 @@ public class Player
 
     #endregion
 
+    public static int effectiveCoins => coins - minCoins;
+
     public static void ChangeSteps(int delta)
     {
         steps = Mathf.Max(steps + delta, minSteps);

@@ -711,6 +711,20 @@ public static class EffectsManager
                 terraceItems.PickRandom().Invoke().AddItemToRoom(room);
                 break;
             case "TradingPost":
+                room.EveryTime().BuyingItem().Where(e => Player.effectiveCoins < e.cost).Do(e =>
+                {
+                    int effectiveCost = e.cost - Player.effectiveCoins;
+                    int neededKeys = Mathf.CeilToInt(effectiveCost / 2f);
+                    Debug.Log($"cost: {e.cost} | {Player.effectiveCoins} coins | {effectiveCost} key cover, need {neededKeys} keys");
+                    if (Player.keys < neededKeys) return;
+                    e.cost -= effectiveCost;
+                    e.OnBuy += () =>
+                    {
+                        Player.ChangeKeys(-neededKeys);
+                        if (effectiveCost % 2 != 0) Player.ChangeCoins(1);
+                    };
+                });
+                break;
                 List<PurchaseData> trades = new();
                 room.EveryTime().PlayerEnterRoom().Do(_ => UpdateTrades());
                 room.TheFirstTime().RoomIsDrafted().SetupRoomShop(room.Name, trades);

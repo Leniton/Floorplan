@@ -13,15 +13,17 @@ MonoBehaviour:
   m_Name: TradingPost
   m_EditorClassIdentifier: 
   Name: Trading Post
-  Description: Trade <b>Items
+  Description: When buying from a Shop, spend <b>keys</b> as 2x <b>coins</b when
+    you don't have enough coins.
   references:
-  - {fileID: 11400000, guid: 8a4ac44fdfde20c4fbd9bbc54f3094fe, type: 2}
+  - {fileID: 11400000, guid: dd79799cd26cf434f8a31a012708af86, type: 2}
+  - {fileID: 11400000, guid: 1961d4e935107c14dab7d5cd85dab4cc, type: 2}
   Alias: Trading Post
   Category: 20
   Type: 1
   Rarity: 0
   keyCost: 0
-  basePoints: 1
+  basePoints: 0
   entranceId: 0
   connections: 
-  connectedFloorplans: []
+  connectedRooms: []

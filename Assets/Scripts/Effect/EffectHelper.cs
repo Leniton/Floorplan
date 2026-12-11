@@ -90,6 +90,11 @@ public static class EffectHelper
         a => GameEvent.onRoomCategoryChanged += a,
         a => GameEvent.onRoomCategoryChanged -= a);
 
+    public static EventListener<Action<BuyEvent>, BuyEvent>
+        BuyingItem(this Effect effect) => new(effect,
+        a => GameEvent.onBuy += a,
+        a => GameEvent.onBuy -= a);
+
     #endregion
 
     #region Effects
