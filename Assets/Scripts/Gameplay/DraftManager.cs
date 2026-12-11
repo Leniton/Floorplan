@@ -16,7 +16,7 @@ public class DraftManager : MonoBehaviour
     [SerializeField] private Transform floorplansContainer;
     [SerializeField] private Button rerollButton;
 
-    private FloorplanDetails detailsPrefab;
+    [SerializeField] private FloorplanDetails detailsPrefab;
 
     private int amountDrafted = 3;
     private PlayerDeck playerDeck;

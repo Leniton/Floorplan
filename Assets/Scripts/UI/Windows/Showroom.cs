@@ -16,6 +16,7 @@ public class Showroom : MonoBehaviour
     [SerializeField] private Button continueButton;
     [SerializeField] private TMP_Text rerollAmountText;
     [SerializeField] private TMP_Text renovationPick;
+    [SerializeField] private RectTransform roomSelection;
 
     [Header("Windows")] 
     [SerializeField] private DraftManager addFloorplan;
@@ -24,6 +25,8 @@ public class Showroom : MonoBehaviour
 
     private List<PurchaseData> renovationPack = new();
     private List<PurchaseData> suppliesPack = new();
+
+    private Room currentRoom;
     
     private void Awake()
     {
@@ -31,28 +34,20 @@ public class Showroom : MonoBehaviour
         SetupRenovationsShop();
         pickFloorplan.Setup(5, RunData.playerDeck, _ => pickFloorplan.CloseWindow());
 
-        GameEvent.onDrawRooms += DeckBias;
         addFloorplan.Setup(3, RunData.outerRooms, _ => addFloorplan.DraftRoom());
         addFloorplan.OnDraftRoom += OnPickFloorplanToAdd;
         
         renovationPackButton.onClick.AddListener(OpenRenovationShop);
         suppliesPackButton.onClick.AddListener(OpenSuppliesShop);
         continueButton.onClick.AddListener(ContinueGame);
-    }
-
-    private void DeckBias(DrawRoomEvent evt)
-    {
-        if(RunData.playerDeck.preferredCategory == 0) return;
-        evt.IncreaseChanceOfDrawing(floorplan => 
-            NumberUtil.ContainsAnyBits((int)floorplan.Category, (int)RunData.playerDeck.preferredCategory), 
-            .2f);
+        continueButton.interactable = false;
     }
 
     private void OnPickFloorplanToAdd(Room room)
     {
-        addFloorplan.CloseWindow();
-        GameManager.SetupRoom(room, Vector2Int.one * 100);
-        // RunData.playerDeck.deck.Add(floorplan);
+        continueButton.interactable = true;
+        if (room == currentRoom) Glossary.OpenGlossary(room);
+        else currentRoom = room;
     }
 
     private void SetupRenovationsShop()
@@ -240,7 +235,6 @@ public class Showroom : MonoBehaviour
 
     private void UseRenovation(Renovation renovation)
     {
-        GameEvent.onDrawRooms -= DeckBias;
         renovationPick.text = renovation.description;
         if (renovation.condition != null)
             GameEvent.onDrawRooms += CheckCondition;
@@ -249,7 +243,6 @@ public class Showroom : MonoBehaviour
 
         void ApplyRenovation(Room floorplan)
         {
-            GameEvent.onDrawRooms += DeckBias;
             pickFloorplan.CloseWindow();
             pickFloorplan.OnDraftRoom -= ApplyRenovation;
 
@@ -279,7 +272,7 @@ public class Showroom : MonoBehaviour
 
     private void ContinueGame()
     {
-        GameEvent.onDrawRooms -= DeckBias;
+        GameManager.SetupRoom(currentRoom, Vector2Int.one * 100);
         SceneManager.LoadScene(1);
     }
 }
