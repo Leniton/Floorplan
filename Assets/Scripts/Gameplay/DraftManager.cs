@@ -40,8 +40,11 @@ public class DraftManager : MonoBehaviour
     private float rareGrowth;
     private float legendGrowth;
 
+    private Room[] lastDrafted;
+
     public void Setup(int draftOptions, PlayerDeck deck = null, Action<List<Room>> onDone = null)
     {
+        lastDrafted = new Room[draftOptions];
         if (!ReferenceEquals(detailsPrefab, null)) LoadDraftPool();
         else
         {
@@ -185,6 +188,8 @@ public class DraftManager : MonoBehaviour
         GameEvent.onDrawRooms?.Invoke(evt);
         GameEvent.onDrawChange?.Invoke(evt);
         GameEvent.onModifyDraw?.Invoke(evt);
+        AddDraftedToPool();
+        RemoveDraftedFromPool(evt);
 
         void AddToDraftList(int id, float rarityOffset = 0)
         {
@@ -231,6 +236,7 @@ public class DraftManager : MonoBehaviour
 
     public void PickRoom(Room room)
     {
+        AddDraftedToPool();
         OnDraftRoom?.Invoke(room);
     }
 
@@ -253,6 +259,26 @@ public class DraftManager : MonoBehaviour
     {
         Player.dices--;
         DraftRoom(lastDraftDirection, lastTargetSlot, lastDraftHeight);
+    }
+
+    private void RemoveDraftedFromPool(DrawRoomEvent evt)
+    {
+        for (int i = 0; i < lastDrafted.Length; i++)
+        {
+            var original = evt.drawnRooms[i].FindOriginal(draftPool);
+            lastDrafted[i] = original;
+            draftPool.Remove(original);
+        }
+    }
+
+    private void AddDraftedToPool()
+    {
+        for (int i = 0; i < lastDrafted.Length; i++)
+        {
+            if (lastDrafted[i] == null) continue;
+            draftPool.Add(lastDrafted[i]);
+            lastDrafted[i] = null;
+        }
     }
 
     public void CloseWindow()
